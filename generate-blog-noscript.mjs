@@ -25,6 +25,11 @@ function slugify(id) {
     .replace(/^-+|-+$/g, "");
 }
 
+// Marcatori dell'indice del blog dentro il blocco pre-render (div#prerender).
+const INDEX_START_MARKER = "<!-- BLOG-INDEX-START (generato automaticamente da generate-blog-noscript.mjs, non modificare a mano) -->";
+const INDEX_END_MARKER = "<!-- BLOG-INDEX-END -->";
+const BLOG_TITLE = "Blogartikelen";
+
 const READ_LABEL = "Lees het volledige artikel";
 
 function escapeHtml(str) {
@@ -69,6 +74,30 @@ function renderPost(post, locale) {
         </article>`;
 }
 
+// Indice del blog per il blocco pre-render dentro div#root. E' l'unico punto in
+// cui un crawler che non esegue JavaScript trova un link verso le pagine
+// /post/: non rimuoverlo e non spostarlo dentro <noscript>.
+function renderIndex(posts, locale) {
+  const items = posts.map((post) => {
+    const dateFormatted = new Date(post.data).toLocaleDateString(locale, {
+      day: "numeric", month: "long", year: "numeric"
+    });
+    return [
+      `        <li>`,
+      `          <a href="/post/${slugify(post.id)}.html">${escapeHtml(post.titolo)}</a>`,
+      `          <time datetime="${escapeHtml(post.data)}">${escapeHtml(dateFormatted)}</time>`,
+      `        </li>`,
+    ].join("\n");
+  }).join("\n");
+
+  return [
+    `        <h2>${escapeHtml(BLOG_TITLE)}</h2>`,
+    `        <ul>`,
+    items,
+    `        </ul>`,
+  ].join("\n");
+}
+
 function main() {
   const posts = loadPosts(POSTS_FILE).filter((p) => p.attivo === true);
   const html = posts.map((p) => renderPost(p, LOCALE)).join("\n");
@@ -89,10 +118,34 @@ function main() {
 
   const before = indexHtml.slice(0, startIdx + startMarker.length);
   const after = indexHtml.slice(endIdx);
-  const updated = `${before}\n${html}\n        ${after}`;
+  let updated = `${before}\n${html}\n        ${after}`;
+
+  // Secondo blocco: l'indice del blog dentro il pre-render. Prima era una lista
+  // mantenuta a mano dentro NAV-STATIC, quindi un articolo nuovo restava senza
+  // link crawlabile finche qualcuno non se ne ricordava.
+  const idxStart = updated.indexOf(INDEX_START_MARKER);
+  const idxEnd = updated.indexOf(INDEX_END_MARKER);
+
+  if (idxStart === -1 || idxEnd === -1) {
+    throw new Error(
+      `Marcatori BLOG-INDEX-START / BLOG-INDEX-END non trovati in ${INDEX_FILE}. ` +
+      `L'indice del blog dentro div#prerender e' l'unico link crawlabile verso le ` +
+      `pagine /post/: ripristinare i marcatori nel blocco pre-render.`
+    );
+  }
+  if (idxEnd < idxStart) {
+    throw new Error(
+      `In ${INDEX_FILE} il marcatore BLOG-INDEX-END precede BLOG-INDEX-START: correggere l'ordine.`
+    );
+  }
+
+  updated =
+    updated.slice(0, idxStart + INDEX_START_MARKER.length) +
+    `\n${renderIndex(posts, LOCALE)}\n        ` +
+    updated.slice(idxEnd);
 
   fs.writeFileSync(INDEX_FILE, updated, "utf8");
-  console.log(`OK: ${posts.length} articoli attivi nel noscript di ${INDEX_FILE} (locale ${LOCALE})`);
+  console.log(`OK: ${posts.length} articoli attivi nel noscript e nell'indice pre-render di ${INDEX_FILE} (locale ${LOCALE})`);
 }
 
 main();
