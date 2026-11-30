@@ -1,4 +1,4 @@
-﻿// Diensten.jsx — AI'm by VNS NL
+﻿// Diensten.jsx: AI'm by VNS NL
 import { useEffect, useRef } from 'react'
 
 const pakketten = [

@@ -1,5 +1,5 @@
-﻿// Resultaten.jsx — AI'm by VNS NL
-// v2.0 — tekst herschreven voor niet-technisch publiek — juni 2026
+﻿// Resultaten.jsx: AI'm by VNS NL
+// v2.0: tekst herschreven voor niet-technisch publiek, juni 2026
 import { useEffect, useRef, useState } from 'react'
 
 const cases = [

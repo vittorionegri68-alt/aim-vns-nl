@@ -1,4 +1,4 @@
-# CLAUDE.md — aim-vns-nl
+# CLAUDE.md: aim-vns-nl
 
 ## Progetto
 AI'm by VNS — sito olandese

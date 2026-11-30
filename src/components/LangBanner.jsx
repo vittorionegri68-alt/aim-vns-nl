@@ -1,4 +1,4 @@
-// LangBanner.jsx — AI'm by VNS NL
+// LangBanner.jsx: AI'm by VNS NL
 // Suggereert taal op basis van browser, alleen bij eerste bezoek per sessie.
 
 import { useState, useEffect } from 'react'

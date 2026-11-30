@@ -1,4 +1,4 @@
-// generate-faq-static.mjs — AI'm by VNS
+// generate-faq-static.mjs: AI'm by VNS
 // Allinea il nodo FAQPage del JSON-LD, il blocco FAQ del pre-render e quello del noscript di
 // index.html alle domande di src/data/qanda.jsx, che resta l'unica fonte.
 // Idempotente: rieseguirlo non duplica mai il contenuto.

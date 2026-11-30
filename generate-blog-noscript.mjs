@@ -1,4 +1,4 @@
-// generate-blog-noscript.mjs — AI'm by VNS
+// generate-blog-noscript.mjs: AI'm by VNS
 // Genera HTML statico dagli articoli attivi di src/data/posts.jsx e lo inserisce
 // nel blocco <noscript> di index.html, tra i marcatori BLOG-STATIC-START/END.
 // Idempotente: rieseguirlo non duplica mai il contenuto.

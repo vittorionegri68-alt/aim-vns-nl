@@ -1,5 +1,5 @@
-﻿// Hero.jsx — AI'm by VNS NL
-// v2.1 — muted color #AAAAAA, data strip removed — juni 2026
+﻿// Hero.jsx: AI'm by VNS NL
+// v2.1: muted color #AAAAAA, data strip removed, juni 2026
 import { config } from '../config.js'
 
 export default function Hero() {

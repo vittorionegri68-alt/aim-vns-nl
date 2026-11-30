@@ -1,4 +1,4 @@
-// App.jsx — AI'm by VNS NL
+// App.jsx: AI'm by VNS NL
 import LangBanner from './components/LangBanner.jsx'
 import Nav from './components/Nav.jsx'
 import Hero from './components/Hero.jsx'

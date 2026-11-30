@@ -1,4 +1,4 @@
-﻿// Nav.jsx — AI'm by VNS NL
+﻿// Nav.jsx: AI'm by VNS NL
 import { useState, useEffect } from 'react'
 import { config } from '../config.js'
 

@@ -1,4 +1,4 @@
-﻿// AI'm by VNS — config.js (NL)
+﻿// AI'm by VNS: config.js (NL)
 // URL bijwerken na Vercel deploy
 
 export const config = {

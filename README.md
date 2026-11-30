@@ -1,4 +1,4 @@
-# AI'm by VNS — Website NL
+# AI'm by VNS: Website NL
 
 Stack: React 18 + Vite + Vercel
 Taal: Nederlands (primaire versie)
@@ -37,7 +37,7 @@ npm run preview
 - [ ] Schema valideren via Rich Results Test
 - [ ] N8N blog workflow activeren (time-out handmatig uitschakelen na import)
 
-## BELANGRIJK — vercel.json
+## BELANGRIJK: vercel.json
 
 Het vercel.json-bestand bevat GEEN redirects-blok voor subdomeinen
 (nl.aim-vns.com). Subdomeinen gebruiken alleen het headers-blok.

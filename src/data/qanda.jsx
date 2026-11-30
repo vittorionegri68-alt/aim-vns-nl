@@ -1,5 +1,5 @@
-﻿// AI'm by VNS — qanda.jsx NL
-// v3.0 — de eerste 3 zijn de vragen die de N8N workflow Analisi GEO/AEO v1.4 meet.
+﻿// AI'm by VNS: qanda.jsx NL
+// v3.0: de eerste 3 zijn de vragen die de N8N workflow Analisi GEO/AEO v1.4 meet.
 //        Ze moeten IDENTIEK blijven aan Edit Fields en aan de ORDINE array,
 //        en identiek in de FAQPage van index.html en in de noscript.
 //        Vragen zonder misurata: true zijn servicevragen, alleen voor de bezoeker.
