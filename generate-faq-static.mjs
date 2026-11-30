@@ -1,5 +1,5 @@
 // generate-faq-static.mjs — AI'm by VNS
-// Allinea il nodo FAQPage del JSON-LD e la sezione FAQ del <noscript> di
+// Allinea il nodo FAQPage del JSON-LD, il blocco FAQ del pre-render e quello del noscript di
 // index.html alle domande di src/data/qanda.jsx, che resta l'unica fonte.
 // Idempotente: rieseguirlo non duplica mai il contenuto.
 // Agganciato al comando "build" di package.json, prima di vite build.
@@ -15,8 +15,13 @@ const QANDA_FILE = "./src/data/qanda.jsx";
 const INDEX_FILE = "./index.html";
 const TITOLI_FAQ = ["Domande frequenti", "FAQ", "Veelgestelde vragen",
                     "Frequently asked questions"];
-const START = "<!-- FAQ-STATIC-START -->";
-const END = "<!-- FAQ-STATIC-END -->";
+// Due posti, entrambi letti dai crawler: il blocco pre-render in div#root,
+// che e' il percorso di scoperta, e il noscript, che resta come rete di
+// sicurezza. Vanno riempiti tutti e due dallo stesso passaggio.
+const COPPIE = [
+  ["<!-- FAQ-PRERENDER-START -->", "<!-- FAQ-PRERENDER-END -->"],
+  ["<!-- FAQ-STATIC-START -->", "<!-- FAQ-STATIC-END -->"],
+];
 // ----------------------------------------------
 
 function escapeHtml(str) {
@@ -83,37 +88,38 @@ function aggiornaFaqPage(html, qanda) {
   return html.slice(0, inizio) + testo + html.slice(fine);
 }
 
-function aggiornaNoscript(html, qanda) {
+function aggiornaBlocchi(html, qanda) {
   const blocco = qanda
     .map((v) => `      <h3>${escapeHtml(v.q)}</h3>\n      <p>${escapeHtml(v.a)}</p>`)
     .join("\n");
-  const nuovo = `      ${START}\n${blocco}\n      ${END}`;
-
-  if (html.includes(START) && html.includes(END)) {
+  let trovati = 0;
+  for (const [START, END] of COPPIE) {
+    if (!html.includes(START) || !html.includes(END)) continue;
     const a = html.lastIndexOf("\n", html.indexOf(START)) + 1;
     const b = html.indexOf(END) + END.length;
-    return html.slice(0, a) + nuovo + html.slice(b);
+    const rientro = " ".repeat(html.indexOf(START) - a);
+    const nuovo = `${rientro}${START}\n${blocco}\n${rientro}${END}`;
+    html = html.slice(0, a) + nuovo + html.slice(b);
+    trovati++;
   }
-
-  // Prima esecuzione: sostituisce i paragrafi scritti a mano, dal titolo
-  // della sezione fino alla riga dell'invito a prenotare, esclusa.
-  const titolo = TITOLI_FAQ.map((t) => `<h2>${t}</h2>`).find((t) => html.includes(t));
-  if (!titolo) throw new Error("Titolo della sezione FAQ non trovato nel noscript");
-  const dopoTitolo = html.indexOf(titolo) + titolo.length;
-  const calendly = html.indexOf("calendly", dopoTitolo);
-  if (calendly < 0) throw new Error("Riga dell'invito a prenotare non trovata dopo la FAQ");
-  const rigaCalendly = html.lastIndexOf("\n", calendly);
-  return html.slice(0, dopoTitolo) + "\n" + nuovo + html.slice(rigaCalendly);
+  if (trovati === 0) {
+    throw new Error(
+      "nessun blocco FAQ trovato in index.html: servono i marcatori " +
+        "FAQ-PRERENDER-START/END dentro div#prerender, oppure FAQ-STATIC-START/END nel noscript"
+    );
+  }
+  return { html, trovati };
 }
+
 
 const qanda = loadQanda(QANDA_FILE);
 let html = fs.readFileSync(INDEX_FILE, "utf8");
 html = aggiornaFaqPage(html, qanda);
-html = aggiornaNoscript(html, qanda);
-fs.writeFileSync(INDEX_FILE, html);
+const esito = aggiornaBlocchi(html, qanda);
+fs.writeFileSync(INDEX_FILE, esito.html);
 
 const misurate = qanda.filter((v) => v.misurata).length;
 console.log(
-  `FAQ statica aggiornata: ${qanda.length} domande nel FAQPage e nel noscript` +
+  `FAQ statica aggiornata: ${qanda.length} domande nel FAQPage e in ${esito.trovati} blocco/i HTML` +
     (misurate ? ` (${misurate} misurate dal workflow N8N)` : "")
 );

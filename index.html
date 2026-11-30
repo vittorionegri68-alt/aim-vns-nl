@@ -290,12 +290,101 @@
     ]
   }
   </script>
+  <style>
+    #prerender{max-width:46rem;margin:0 auto;padding:1.5rem 1.25rem;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55;color:#2b2b2b}
+    #prerender h2{margin:1.75rem 0 .5rem;font-size:1.25rem}
+    #prerender h3{margin:1.25rem 0 .25rem;font-size:1.05rem}
+    #prerender ul{padding-left:1.2rem}
+    #prerender li{margin:.3rem 0}
+    #prerender #lingue{font-size:.9rem;margin-bottom:1rem}
+    #prerender #lingue a{margin-right:1rem}
+    /* Con JavaScript attivo il blocco resta fuori schermo: l'utente non vede
+       nessun lampo di contenuto non stilizzato prima del mount di React. */
+    #prerender{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);border:0}
+  </style>
+  <!-- Senza JavaScript React non monta mai: il blocco torna visibile e diventa
+       la pagina, cosi' il contenuto non e' nascosto a nessuno. -->
+  <noscript>
+    <style>
+      #prerender{position:static;width:auto;height:auto;max-width:46rem;margin:0 auto;padding:1.5rem 1.25rem;overflow:visible;clip:auto;border:0}
+    </style>
+  </noscript>
 </head>
 <body>
-  <div id="root"></div>
+  <!-- PRERENDER-START: contenuto statico leggibile dai crawler che non eseguono
+       JavaScript. React (createRoot) sostituisce il contenuto di div#root al
+       mount. L'indice qui dentro e' l'unico percorso di scoperta crawlabile
+       verso le pagine /post/: i link dentro il blocco noscript non valgono,
+       perche non sono un percorso di scoperta per i crawler. -->
+  <div id="root">
+    <div id="prerender">
+      <h1 style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0">AI'm by VNS | AI-zichtbaarheid voor kleine ondernemingen</h1>
+      <nav id="lingue">
+        <a href="https://nl.aim-vns.com" hreflang="nl" aria-current="page">Nederlands</a>
+        <a href="https://www.aim-vns.com" hreflang="it">Italiano</a>
+        <a href="https://en.aim-vns.com" hreflang="en">English</a>
+      </nav>
+      <main>
+        <p>AI'm by VNS analyseert en verbetert de zichtbaarheid van kleine ondernemingen en zelfstandigen op ChatGPT, Perplexity en Gemini. Markten: Nederland en Italië. Contact: info@aim-vns.com, +31613078576</p>
+        <p>Oprichter: Vittorio Negri. Vestiging: Steen van Ommerenstraat 14, 3861AW Nijkerk, NL.</p>
+        <h2>Diensten</h2>
+        <p>Start: GEO/AEO baseline analyse en technische optimalisatie. Complete website: nieuwe website gebouwd voor AI-zoekmachines met een pagina met vragen en antwoorden, eerste blogartikel, Google Bedrijfsprofiel en indexering, opgeleverd op het eigen account van de klant. Groei: upgrade op Complete website met doorlopend blogbeheer, dashboard en rapporten, met 10% korting op het totaal van het eerste jaar bij combinatie met Complete website. Preview binnen 3 dagen na ontvangst van al het materiaal. Systeem gevalideerd op Casa Cavour (Bertinoro) en RAB Romagna Affitti Brevi.</p>
+        <h2>Veelgestelde vragen</h2>
+        <!-- FAQ-PRERENDER-START -->
+      <h3>Gebruiken mensen ChatGPT om een lokaal bedrijf te vinden in Nederland?</h3>
+      <p>Ja, en steeds vaker. Mensen vragen ChatGPT om een aanbeveling zoals ze vroeger een kennis vroegen, en ze krijgen twee of drie namen in plaats van twintig links. Wie niet bij die namen staat, wordt niet eens gezien. In Nederland zijn de meeste kleine bedrijven hier nog niet mee bezig, dus wie nu begint heeft een echte voorsprong.</p>
+      <h3>Leest ChatGPT mijn Facebook-pagina en mijn Google-vermelding?</h3>
+      <p>Nee. ChatGPT, Gemini en Perplexity lezen geen Facebook-pagina's en geen Google-vermeldingen. Ze lezen openbare websites en de tekst die daarop staat. Je kunt honderden goede beoordelingen hebben en toch onzichtbaar zijn voor wie ChatGPT om advies vraagt. AI'm by VNS werkt aan het deel dat deze zoekmachines wel lezen, namelijk je website.</p>
+      <h3>Ik heb een klein bedrijf en ChatGPT noemt mij nooit, wat kan ik daaraan doen?</h3>
+      <p>Dat komt bijna altijd doordat je bedrijf vooral op platforms staat die AI-zoekmachines niet lezen. De eerste stap is meten waar je nu staat, met een score van 0 tot 10. Daarna passen we de website aan zodat duidelijk wordt wie je bent, wat je doet en waar je actief bent. AI'm by VNS heeft dit eerst op de eigen projecten getest, Casa Cavour in Bertinoro en RAB, voordat het aan klanten werd aangeboden.</p>
+      <h3>Hoe zorgen jullie ervoor dat mijn bedrijf verschijnt op ChatGPT?</h3>
+      <p>Eerst controleren we hoe zichtbaar je nu bent, met een score van 0 tot 10. Dan maken we de nodige technische aanpassingen aan je website zodat AI-zoekmachines begrijpen wie je bent, wat je doet en waar je actief bent. We bouwen ook content die de echte vragen van je klanten beantwoordt. In de loop van de tijd breiden we het bereik geleidelijk uit: eerst je gemeente, dan de regio.</p>
+      <h3>Wat kost de dienst?</h3>
+      <p>We hebben drie pakketten: Start voor wie al een website heeft en de situatie wil begrijpen en de basis wil verbeteren, Complete website voor wie een nieuwe website wil die vanaf dag één gevonden wordt, Groei als upgrade op Complete website voor wie ook doorlopend beheer wil met blogartikelen, dashboard en rapporten. Kies je Groei samen met Complete website, dan krijg je 10% korting op het totaal van het eerste jaar. Neem contact op voor een offerte op maat.</p>
+      <h3>Hoe lang duurt het voordat ik resultaten zie?</h3>
+      <p>De eerste meetbare verbeteringen zijn doorgaans zichtbaar binnen 4 tot 8 weken. Het systeem is getest op Casa Cavour in Bertinoro en op RAB Romagna kortetermijnverhuur voor het aan klanten werd aangeboden.</p>
+      <h3>Moet ik al een website hebben?</h3>
+      <p>Nee. We kunnen zowel je bestaande website verbeteren als een nieuwe bouwen die van meet af aan is ontworpen om gevonden te worden door ChatGPT. In beide gevallen beginnen we altijd met een analyse van je huidige situatie.</p>
+      <h3>Werken jullie alleen in Nederland of ook in andere landen?</h3>
+      <p>We zijn actief in Nederland en in Italie. De dienst is beschikbaar in het Nederlands, Engels en Italiaans. Onze operationele basis is in Nijkerk.</p>
+      <h3>Moet ik iets van technologie weten?</h3>
+      <p>Nee. Onze taak is ervoor zorgen dat jij je daar niet mee hoeft bezig te houden. We leggen alles uit in gewone taal, laten je resultaten zien met duidelijke cijfers en regelen alle technische onderdelen zelf. Jij blijft gewoon doen wat je doet.</p>
+      <h3>Wat als mijn score laag is?</h3>
+      <p>Een lage score is geen slecht nieuws. Het betekent dat we precies weten waar we moeten ingrijpen. Het is veel beter om te weten dat de situatie verbeterd kan worden dan het helemaal niet te weten. Het ergste is niet een lage score hebben: het is niet weten dat je die hebt.</p>
+      <h3>Hoe meten jullie de resultaten in de tijd?</h3>
+      <p>We gebruiken altijd dezelfde vragen en dezelfde methode, zodat de cijfers vergelijkbaar zijn in de tijd. Elk kwartaal een duidelijk rapport met bijgewerkte scores. Als de resultaten in een gebied stabiel zijn, breiden we de vragen uit om een groter gebied te dekken, waarbij we altijd controleren of de basis solide blijft.</p>
+        <!-- FAQ-PRERENDER-END -->
+        <p>Boek een gratis consult: <a href="https://calendly.com/aim-vns-info/30min">https://calendly.com/aim-vns-info/30min</a></p>
+        <p>Be Found. Grow., nl.aim-vns.com</p>
+
+        <!-- NAV-STATIC-START -->
+        <h2>Pagina's van de site</h2>
+        <ul>
+        <li><a href="/stili">Portfolio: 18 websitestijlen</a></li>
+        <li><a href="/resources">Bronnen en gidsen over AI-zichtbaarheid</a></li>
+        </ul>
+        <h2>Blogartikelen</h2>
+        <ul>
+        <li><a href="/post/casa-cavour-rab-eerste-antwoord-chatgpt-2026.html">Van onzichtbaar naar het eerste antwoord op ChatGPT in zes maanden: de test op onze eigen accommodaties</a></li>
+        <li><a href="/post/aim-2026-07-5-nl.html">Wat is Schema.org en waarom kleine ondernemingen het nodig hebben voor AI-zichtbaarheid</a></li>
+        <li><a href="/post/aim-2026-06-30-nl.html">Waarom verschijnt mijn website niet in Gemini antwoorden? Praktische AI-zichtbaarheid gids voor kleine ondernemingen</a></li>
+        <li><a href="/post/geo-audit-score-vs-echte-zichtbaarheid-2026.html">83/100 op de GEO-audit. Nergens te vinden op Perplexity. Wat ontbreekt er echt.</a></li>
+        <li><a href="/post/aim-2026-06-2-nl.html">Hoe Professionals Gevonden Worden op Perplexity: Praktische GEO-gids</a></li>
+        <li><a href="/post/aim-2026-05-1-nl.html">Hoe kleine ondernemingen gevonden worden op ChatGPT: praktische gids voor AI-zichtbaarheid</a></li>
+        <li><a href="/post/aim-2026-05-10-nl.html">Hoe lang duurt het voordat GEO optimalisatie resultaten oplevert? Realistische tijdlijnen voor kleine ondernemingen</a></li>
+        <li><a href="/post/aim-2026-05-9-nl.html">Hoeveel kost het om de zichtbaarheid op ChatGPT en Perplexity te verbeteren? Een gids voor kleine bedrijven</a></li>
+        <li><a href="/post/waarom-chatgpt-jouw-bedrijf-niet-vindt-2026.html">Waarom ChatGPT jouw kleine onderneming niet vindt (en hoe je dat verandert)</a></li>
+        <li><a href="/post/facebook-pagina-niet-genoeg-ai-zichtbaarheid-mkb-2026.html">Waarom een Facebook-pagina niet meer volstaat: AI-zichtbaarheid voor het MKB in 2026</a></li>
+        <li><a href="/post/schema-org-fundament-ai-zichtbaarheid-mkb-2026.html">Schema.org: het fundament van AI-zichtbaarheid voor kleine ondernemingen</a></li>
+        </ul>
+        <!-- NAV-STATIC-END -->
+      </main>
+    </div>
+  </div>
+  <!-- PRERENDER-END -->
   <noscript>
     <div>
-      <h1>AI'm by VNS | AI-zichtbaarheid voor kleine ondernemingen</h1>
+      <h2>AI'm by VNS | AI-zichtbaarheid voor kleine ondernemingen</h2>
       <p>AI'm by VNS analyseert en verbetert de zichtbaarheid van kleine ondernemingen en zelfstandigen op ChatGPT, Perplexity en Gemini. Markten: Nederland en Italië. Contact: info@aim-vns.com, +31613078576</p>
       <p>Oprichter: Vittorio Negri. Vestiging: Steen van Ommerenstraat 14, 3861AW Nijkerk, NL.</p>
       <h2>Diensten</h2>
@@ -327,27 +416,6 @@
       <!-- FAQ-STATIC-END -->
       <p>Boek een gratis consult: <a href="https://calendly.com/aim-vns-info/30min">https://calendly.com/aim-vns-info/30min</a></p>
       <p>Be Found. Grow., nl.aim-vns.com</p>
-      <!-- NAV-STATIC-START -->
-      <h2>Pagina's van de site</h2>
-      <ul>
-        <li><a href="/stili">Portfolio: 18 websitestijlen</a></li>
-        <li><a href="/resources">Bronnen en gidsen over AI-zichtbaarheid</a></li>
-      </ul>
-      <h2>Blogartikelen</h2>
-      <ul>
-        <li><a href="/post/casa-cavour-rab-eerste-antwoord-chatgpt-2026.html">Van onzichtbaar naar het eerste antwoord op ChatGPT in zes maanden: de test op onze eigen accommodaties</a></li>
-        <li><a href="/post/aim-2026-07-5-nl.html">Wat is Schema.org en waarom kleine ondernemingen het nodig hebben voor AI-zichtbaarheid</a></li>
-        <li><a href="/post/aim-2026-06-30-nl.html">Waarom verschijnt mijn website niet in Gemini antwoorden? Praktische AI-zichtbaarheid gids voor kleine ondernemingen</a></li>
-        <li><a href="/post/geo-audit-score-vs-echte-zichtbaarheid-2026.html">83/100 op de GEO-audit. Nergens te vinden op Perplexity. Wat ontbreekt er echt.</a></li>
-        <li><a href="/post/aim-2026-06-2-nl.html">Hoe Professionals Gevonden Worden op Perplexity: Praktische GEO-gids</a></li>
-        <li><a href="/post/aim-2026-05-1-nl.html">Hoe kleine ondernemingen gevonden worden op ChatGPT: praktische gids voor AI-zichtbaarheid</a></li>
-        <li><a href="/post/aim-2026-05-10-nl.html">Hoe lang duurt het voordat GEO optimalisatie resultaten oplevert? Realistische tijdlijnen voor kleine ondernemingen</a></li>
-        <li><a href="/post/aim-2026-05-9-nl.html">Hoeveel kost het om de zichtbaarheid op ChatGPT en Perplexity te verbeteren? Een gids voor kleine bedrijven</a></li>
-        <li><a href="/post/waarom-chatgpt-jouw-bedrijf-niet-vindt-2026.html">Waarom ChatGPT jouw kleine onderneming niet vindt (en hoe je dat verandert)</a></li>
-        <li><a href="/post/facebook-pagina-niet-genoeg-ai-zichtbaarheid-mkb-2026.html">Waarom een Facebook-pagina niet meer volstaat: AI-zichtbaarheid voor het MKB in 2026</a></li>
-        <li><a href="/post/schema-org-fundament-ai-zichtbaarheid-mkb-2026.html">Schema.org: het fundament van AI-zichtbaarheid voor kleine ondernemingen</a></li>
-      </ul>
-      <!-- NAV-STATIC-END -->
       <!-- BLOG-STATIC-START -->
 
         <article>
