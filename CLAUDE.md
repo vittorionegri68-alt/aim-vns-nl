@@ -11,15 +11,14 @@ React 18 + Vite + Vercel + GitHub
 Node: latest LTS | Package manager: npm
 
 ## Struttura critica
-- index-NL.html = shell Vite (schema.org, meta tag, GA4, noscript) — file sorgente
-- index.html = COPIA OBBLIGATORIA di index-NL.html (richiesta da Vite build)
-- public/resources/index-NL.html = shell pagina resources
-- public/resources/index.html = COPIA OBBLIGATORIA di public/resources/index-NL.html
+- index.html = shell Vite (schema.org, meta tag, GA4, pre-render, noscript) e unico entry point. Non esiste piu' nessun file sorgente separato: vedi la regola sotto
+- public/resources/index.html = shell pagina resources, unico entry point anche qui
 - src/ = tutto il contenuto visivo React/JSX (CTA, sezioni, componenti)
 - App.jsx = entry point — aggiornare import se si rinomina un componente
 
 ## Regole obbligatorie (non derogabili)
-- MAI str_replace parziali su index.html o index-NL.html — ricreare SEMPRE il file completo
+- index.html e' l'unico entry point. I file index-IT.html, index-NL.html, index-EN.html e le loro copie in public/resources/ sono stati eliminati il 30/11/2026: erano dichiarati sorgente ma nessuno li aggiornava piu' da un mese (289 righe di diff su IT), mentre tutto il lavoro e i tre generatori scrivevano su index.html. Chi eseguiva il `cp` della vecchia procedura cancellava un mese di lavoro. Stessa pulizia gia' fatta su casa-cavour a giugno (commit e9cb5c5). Non reintrodurli
+- MAI str_replace parziali su index.html per modifiche a mano: ricreare SEMPRE il file completo. Diverso il caso dei blocchi fra marcatori (BLOG-STATIC, BLOG-INDEX, FAQ-PRERENDER, FAQ-STATIC): quelli li riscrivono i generatori a ogni build e non si toccano a mano
 - vercel.json sta nella ROOT del repo, mai in public/: Vercel legge solo quello in root. Verificato il 27/11/2026, finche' e' stato in public/ non veniva applicato e gli header di sicurezza erano assenti in produzione
 - vercel.json: MAI un redirect della radice "/" verso un altro dominio dentro un sottodominio, perche' causa ERR_TOO_MANY_REDIRECTS. I redirect da path a path sullo stesso host sono ammessi anche sui sottodomini
 - vercel.json: non mettere insieme permanent e statusCode nello stesso redirect, e non rimandare con un rewrite a index-XX.html, che la build di Vite non copia nel dist
@@ -31,13 +30,14 @@ Node: latest LTS | Package manager: npm
 
 ## Procedura deploy standard
 ```bash
-cp index-NL.html index.html
-cp public/resources/index-NL.html public/resources/index.html
-git add .
+npm install
+npm run build
+git status
+git add <solo i file modificati, mai `git add .` o `-A`>
 git commit -m "feat: descrizione modifica"
 git push origin main
 ```
-Vercel deploya automaticamente da main.
+Vercel deploya automaticamente da main. La build locale va eseguita prima del push: la riga `build` lancia generate-blog-noscript.mjs, generate-blog-pages.mjs e generate-faq-static.mjs, che riscrivono index.html fra i marcatori. Committare anche index.html quando i generatori lo cambiano.
 
 ## Procedura git (se repo non collegato)
 ```bash
@@ -53,7 +53,7 @@ git branch --set-upstream-to=origin/main main
 ```
 
 ## File obbligatori (verificare prima di ogni deploy)
-- index.html (copia di index-NL.html)
+- index.html (shell Vite, unico entry point)
 - public/robots.txt (AI crawler espliciti: GPTBot, ClaudeBot, PerplexityBot, OAI-SearchBot, anthropic-ai, Bingbot, CCBot)
 - public/sitemap.xml (no changefreq, no priority)
 - public/llms.txt (con sezione AI Permissions)
@@ -62,7 +62,7 @@ git branch --set-upstream-to=origin/main main
 - public/privacy.html
 
 ## Schema.org
-Tipo: @graph unificato in index-NL.html
+Tipo: @graph unificato in index.html
 Tipi inclusi: ProfessionalService + Person + WebSite + BreadcrumbList + FAQPage (10 domande GEO)
 NON modificare schema senza leggere il documento di contesto aggiornato.
 
@@ -70,7 +70,7 @@ NON modificare schema senza leggere il documento di contesto aggiornato.
 ID: G-Y73KX5Z2DJ
 Configurazione: Consent Mode v2 con analytics_storage 'denied' prima del caricamento di gtag.js, piu'
 allow_google_signals e allow_ad_personalization_signals a false. Verificato in browser: nessun cookie.
-Il blocco GA4 e' in quattro file (index-NL, index, resources): aggiornarli tutti.
+Il blocco GA4 e' in due file: index.html e public/resources/index.html. Aggiornarli tutti e due.
 
 ## Calendly
 CTA principale: https://calendly.com/aim-vns-info/30min
