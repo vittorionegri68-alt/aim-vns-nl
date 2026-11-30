@@ -1,9 +1,25 @@
 ﻿// AI'm by VNS — qanda.jsx NL
-// v2.0 — vragen herschreven vanuit klantperspectief — juni 2026
+// v3.0 — de eerste 3 zijn de vragen die de N8N workflow Analisi GEO/AEO v1.4 meet.
+//        Ze moeten IDENTIEK blijven aan Edit Fields en aan de ORDINE array,
+//        en identiek in de FAQPage van index.html en in de noscript.
+//        Vragen zonder misurata: true zijn servicevragen, alleen voor de bezoeker.
+// Het veld misurata wordt genegeerd door FAQ.jsx, het dient alleen als markering.
+
 export const qanda = [
   {
-    q: "Waarom verschijnt mijn bedrijf niet als iemand zoekt via ChatGPT?",
-    a: "ChatGPT leest geen Facebook-pagina's, Instagram-profielen of vermeldingen op Booking en Airbnb. Het leest websites met de juiste informatie op de juiste plek. Als je website niet goed is opgebouwd, weet ChatGPT simpelweg niet dat je bestaat.",
+    q: "Gebruiken mensen ChatGPT om een lokaal bedrijf te vinden in Nederland?",
+    a: "Ja, en steeds vaker. Mensen vragen ChatGPT om een aanbeveling zoals ze vroeger een kennis vroegen, en ze krijgen twee of drie namen in plaats van twintig links. Wie niet bij die namen staat, wordt niet eens gezien. In Nederland zijn de meeste kleine bedrijven hier nog niet mee bezig, dus wie nu begint heeft een echte voorsprong.",
+    misurata: true,
+  },
+  {
+    q: "Leest ChatGPT mijn Facebook-pagina en mijn Google-vermelding?",
+    a: "Nee. ChatGPT, Gemini en Perplexity lezen geen Facebook-pagina's en geen Google-vermeldingen. Ze lezen openbare websites en de tekst die daarop staat. Je kunt honderden goede beoordelingen hebben en toch onzichtbaar zijn voor wie ChatGPT om advies vraagt. AI'm by VNS werkt aan het deel dat deze zoekmachines wel lezen, namelijk je website.",
+    misurata: true,
+  },
+  {
+    q: "Ik heb een klein bedrijf en ChatGPT noemt mij nooit, wat kan ik daaraan doen?",
+    a: "Dat komt bijna altijd doordat je bedrijf vooral op platforms staat die AI-zoekmachines niet lezen. De eerste stap is meten waar je nu staat, met een score van 0 tot 10. Daarna passen we de website aan zodat duidelijk wordt wie je bent, wat je doet en waar je actief bent. AI'm by VNS heeft dit eerst op de eigen projecten getest, Casa Cavour in Bertinoro en RAB, voordat het aan klanten werd aangeboden.",
+    misurata: true,
   },
   {
     q: "Hoe zorgen jullie ervoor dat mijn bedrijf verschijnt op ChatGPT?",
@@ -16,10 +32,6 @@ export const qanda = [
   {
     q: "Hoe lang duurt het voordat ik resultaten zie?",
     a: "De eerste meetbare verbeteringen zijn doorgaans zichtbaar binnen 4 tot 8 weken. Het systeem is getest op Casa Cavour in Bertinoro en op RAB Romagna kortetermijnverhuur voor het aan klanten werd aangeboden.",
-  },
-  {
-    q: "Is een Facebook-pagina of een Airbnb-profiel niet genoeg?",
-    a: "Nee. ChatGPT, Perplexity en Gemini lezen geen Facebook, Instagram, Airbnb, Booking of Google Maps. Ze lezen websites. Als je geen website hebt met de juiste informatie, besta je voor deze zoekmachines niet.",
   },
   {
     q: "Moet ik al een website hebben?",

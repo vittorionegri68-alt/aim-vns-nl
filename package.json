@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "chmod +x node_modules/.bin/* && node generate-blog-noscript.mjs && node generate-blog-pages.mjs && vite build",
+    "build": "chmod +x node_modules/.bin/* && node generate-blog-noscript.mjs && node generate-blog-pages.mjs && node generate-faq-static.mjs && vite build",
     "preview": "vite preview"
   },
   "dependencies": {
