@@ -1,7 +1,7 @@
 # CLAUDE.md: aim-vns-nl
 
 ## Progetto
-AI'm by VNS — sito olandese
+AI'm by VNS, sito olandese
 URL live: https://nl.aim-vns.com
 Repo: github.com/vittorionegri68-alt/aim-vns-nl
 Cartella locale: D:\AI-m_by_VNS\SITO\aim-vns-nl
@@ -14,7 +14,7 @@ Node: latest LTS | Package manager: npm
 - index.html = shell Vite (schema.org, meta tag, GA4, pre-render, noscript) e unico entry point. Non esiste piu' nessun file sorgente separato: vedi la regola sotto
 - public/resources/index.html = shell pagina resources, unico entry point anche qui
 - src/ = tutto il contenuto visivo React/JSX (CTA, sezioni, componenti)
-- App.jsx = entry point — aggiornare import se si rinomina un componente
+- App.jsx = entry point, aggiornare import se si rinomina un componente
 
 ## Regole obbligatorie (non derogabili)
 - index.html e' l'unico entry point. I file index-IT.html, index-NL.html, index-EN.html e le loro copie in public/resources/ sono stati eliminati il 30/11/2026: erano dichiarati sorgente ma nessuno li aggiornava piu' da un mese (289 righe di diff su IT), mentre tutto il lavoro e i tre generatori scrivevano su index.html. Chi eseguiva il `cp` della vecchia procedura cancellava un mese di lavoro. Stessa pulizia gia' fatta su casa-cavour a giugno (commit e9cb5c5). Non reintrodurli

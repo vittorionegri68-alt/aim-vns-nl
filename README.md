@@ -2,7 +2,7 @@
 
 Stack: React 18 + Vite + Vercel
 Taal: Nederlands (primaire versie)
-Stijl: AI Dark Brutalist — Oswald 700 + Inter
+Stijl: AI Dark Brutalist, Oswald 700 + Inter
 Brand Identity: v1.0 (01/05/2026)
 
 ## Lokaal uitvoeren
@@ -41,7 +41,7 @@ npm run preview
 
 Het vercel.json-bestand bevat GEEN redirects-blok voor subdomeinen
 (nl.aim-vns.com). Subdomeinen gebruiken alleen het headers-blok.
-Redirects alleen voor het hoofddomein (www) — anders ERR_TOO_MANY_REDIRECTS.
+Redirects alleen voor het hoofddomein (www), anders ERR_TOO_MANY_REDIRECTS.
 
 ## Bestandsstructuur
 
