@@ -36,8 +36,18 @@ export const posts = [
       "etichetta": "Casa Cavour als eerste antwoord op ChatGPT, Perplexity, Google en Claude, met een zichtbaarheidsscore van 100 op 100 (audit Geoptie, 29 september 2026)"
     },
     {
+      "tipo": "link",
+      "testo": "https://www.casa-cavour.com",
+      "etichetta": "Casa Cavour, vakantiewoning in Bertinoro"
+    },
+    {
       "tipo": "paragrafo",
       "testo": "Romagna Affitti Brevi is een lopend traject, en het is eerlijk om het zo te vertellen. Het is al het eerste antwoord op ChatGPT, maar op Perplexity staat het nog achter de grote OTA's en portalen. Dat is de accommodatie halverwege: de methode werkt, het werk is nog niet af."
+    },
+    {
+      "tipo": "link",
+      "testo": "https://www.romagna-affitti-brevi.it",
+      "etichetta": "Romagna Affitti Brevi, vakantiewoningen in Romagna"
     },
     {
       "tipo": "titoletto",

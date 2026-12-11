@@ -93,7 +93,7 @@ function ArtikelUitgebreid({ post, onClose }) {
               marginBottom: '1rem', marginTop: '2rem' }}>{blocco.testo}</h3>
           )
           if (blocco.tipo === 'link') return (
-            <a key={i} href={blocco.testo} style={{
+            <a key={i} href={blocco.testo} target="_blank" rel="noopener noreferrer" style={{
               display: 'inline-block', marginTop: '1rem',
               fontFamily: "'Inter', sans-serif", fontWeight: 700,
               fontSize: '11px', color: '#A0782A', letterSpacing: '0.15em',
