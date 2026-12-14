@@ -4,6 +4,122 @@
 
 export const posts = [
 {
+  "id": "vragen-aan-wie-je-website-bouwt-2026",
+  "titolo": "Vijf vragen aan iedereen die je een website aanbiedt",
+  "data": "2026-12-14",
+  "categoria": "AI-zichtbaarheid",
+  "sommario": "Een website kopen lijkt op een pak kopen: confectie of maatwerk. Geen van beide is fout, zolang je weet wat je koopt. Vijf vragen die je aan elke leverancier stelt voordat je tekent.",
+  "metaTitolo": "Vijf vragen voordat je een website laat bouwen | AI'm by VNS",
+  "metaDescrizione": "Voordat je kiest wie je website bouwt: van wie is hij, wat kost hij per jaar, hoe pas je een tekst aan, wat neem je mee, hoe wordt resultaat gemeten.",
+  "contenuto": [
+    {
+      "tipo": "paragrafo",
+      "testo": "Je hebt een pak nodig voor een gelegenheid die ertoe doet. Je kunt een winkel binnenlopen, passen wat aan het rek hangt en binnen een half uur buiten staan met iets dat goed zit. Als je geluk hebt biedt de verkoper aan om het in de taille in te nemen of de mouwen in te korten. Of je gaat naar een kleermaker. Die vraagt eerst waarvoor je het pak nodig hebt, laat je stoffen zien, kijkt naar de foto die je hebt meegenomen, maakt een proefmodel, laat je het aantrekken, zet er een zak op waar jij hem wilt, en knipt het echte pak pas als jij ja zegt."
+    },
+    {
+      "tipo": "paragrafo",
+      "testo": "Geen van beide is fout. Confectie is prima voor de meeste gelegenheden, kost minder en je hebt het vandaag. Het probleem ontstaat als je denkt dat je het een koopt en het ander krijgt. Bij websites werkt het net zo, met één verschil: je ziet het niet op de dag van oplevering. Je ziet het een half jaar later."
+    },
+    {
+      "tipo": "paragrafo",
+      "testo": "De vragen hieronder zijn er dus niet om iemand af te wijzen. Ze zijn er om vooraf te weten welk van de twee producten voor je staat. Stel ze aan iedereen: aan een bureau, aan een zzp'er, aan een platform dat de site zelf in elkaar zet. Stel ze ook aan mij."
+    },
+    {
+      "tipo": "titoletto",
+      "testo": "1. Van wie is de website precies?"
+    },
+    {
+      "tipo": "paragrafo",
+      "testo": "De kleermaker geeft je het pak en het pak is van jou. Bij een website ligt dat minder voor de hand, want een site bestaat uit drie dingen die van drie verschillende partijen kunnen zijn: de domeinnaam, dus het adres, de bestanden, dus de site zelf, en de inhoud, dus teksten en foto's. Vraag van wie elk van de drie is, en vraag of de domeinnaam op jouw naam staat en niet op die van de leverancier. Een goed antwoord is concreet en binnen twee minuten te controleren. Een vaag antwoord is ook een antwoord."
+    },
+    {
+      "tipo": "titoletto",
+      "testo": "2. Wat kost het per jaar, alles bij elkaar?"
+    },
+    {
+      "tipo": "paragrafo",
+      "testo": "Wat een pak kost en wat het kost om het goed te houden zijn twee bedragen. Veel offertes laten het eerste zien en het tweede weg. Vraag om het totaalbedrag per jaar: domeinnaam, hosting, licentie van het platform, eventuele extra modules, onderhoud, support. Vraag er meteen achteraan wat er gebeurt in een jaar dat je niet betaalt. Gaat de site uit, blijft hij zichtbaar maar op slot, of is hij weg."
+    },
+    {
+      "tipo": "titoletto",
+      "testo": "3. Hoe pas ik zelf een tekst aan?"
+    },
+    {
+      "tipo": "paragrafo",
+      "testo": "Laat dit niet uitleggen, laat het voordoen. Vraag of ze live een zin en een prijs aanpassen terwijl jij erbij zit. Vraag daarna wie het mag doen, hoe lang het duurt en of het inbegrepen is. Er zit een wereld tussen je past het zelf aan in twee minuten, wij doen het binnen twee werkdagen, en wijzigingen gaan op uurbasis. Drie verschillende producten, alle drie legitiem, alle drie het waard om vooraf te weten."
+    },
+    {
+      "tipo": "titoletto",
+      "testo": "4. Als ik overstap, wat neem ik dan mee?"
+    },
+    {
+      "tipo": "paragrafo",
+      "testo": "Schoenmaker, blijf bij je leest. Iedereen kent de uitdrukking, bijna niemand denkt nog na over wat een leest eigenlijk is. En juist daar zit hier de kern, dus stappen we even over van de kleermaker naar de schoenmaker."
+    },
+    {
+      "tipo": "paragrafo",
+      "testo": "Wie schoenen op maat laat maken, begint niet bij het leer. De schoenmaker begint bij jouw voet en snijdt een houten leest: de vorm waar de schoen omheen gebouwd wordt. De schoenen zijn het product, maar de leest is het werk. Alle maten, alle correcties, alle scheefheden van jouw voet zitten in dat stuk hout. Daarom is het tweede paar goedkoper dan het eerste en ben je er sneller mee klaar. De leest ligt er al."
+    },
+    {
+      "tipo": "paragrafo",
+      "testo": "En dan de echte vraag. Op de dag dat je je volgende paar bij iemand anders wilt laten maken: heb jij de leest, of blijft die op de plank van je oude schoenmaker liggen en moet er een nieuwe gesneden worden?"
+    },
+    {
+      "tipo": "paragrafo",
+      "testo": "Bij een website is het precies hetzelfde. De pagina's zijn de schoenen. De data is de leest: de aanvragen uit het formulier, de boekingen, de klantaccounts, de geschiedenis van wat er gebeurd is. Er zijn platforms waar je de site wel kunt downloaden maar de database niet, en dan begint wat je meeneemt leeg. Je houdt de pagina's over en er zit niemand in. Er zijn ook platforms die helemaal niet exporteren, en dan is nieuw bouwen met behoud van de domeinnaam de enige weg."
+    },
+    {
+      "tipo": "paragrafo",
+      "testo": "Stel de vraag dus dubbel. Kan ik de schoenen meenemen, en kan ik de leest meenemen? Vraag in welk formaat, en vraag of je de export mag uitproberen voordat je tekent, niet op de dag dat je vertrekt."
+    },
+    {
+      "tipo": "titoletto",
+      "testo": "5. Waaraan zien we of het werkt?"
+    },
+    {
+      "tipo": "paragrafo",
+      "testo": "Een pak werkt als je het draagt. Een site werkt als er iemand door binnenkomt. Vraag welk getal over een half jaar laat zien of dit goed ging, hoe dat getal gemeten wordt en hoe vaak je het te zien krijgt. Is het antwoord bezoekers, vraag dan welke bezoekers en waarvandaan."
+    },
+    {
+      "tipo": "paragrafo",
+      "testo": "Eén vraag hoort er sinds kort bij, en twee jaar geleden bestond die nog niet: wat gebeurt er als een klant de zoekmachine overslaat en het rechtstreeks aan ChatGPT vraagt. Dat is iets anders dan bezoekersaantallen en het wordt anders gecontroleerd, zoals we beschreven in de [[case van Casa Cavour en Romagna Affitti Brevi|casa-cavour-rab-eerste-antwoord-chatgpt-2026]]. Wees voorzichtig met wie je alleen een hoge score laat zien. Een technische score is niet hetzelfde als daadwerkelijk genoemd worden, en we zagen een site met [[83 van de 100 in de audit en nul vermeldingen op één engine|geo-audit-score-vs-echte-zichtbaarheid-2026]]."
+    },
+    {
+      "tipo": "titoletto",
+      "testo": "De vraag die bijna niemand stelt"
+    },
+    {
+      "tipo": "paragrafo",
+      "testo": "Een goede kleermaker verdwijnt niet na de bruiloft. Twee of drie maanden later belt hij om te vragen hoe het pak zit, of je er nog blij mee bent, of het ergens in of uit moet. Niet omdat hij iets wil verkopen, maar omdat zijn vak het pak aan jou is en niet het pak aan de hanger."
+    },
+    {
+      "tipo": "paragrafo",
+      "testo": "Bij websites vraagt bijna niemand wat er na oplevering gebeurt. Terwijl een site daar stilvalt: niet op de dag dat hij live gaat, maar in de maand dat niemand er meer naar omkijkt. Vraag het dus hardop. Wie kijkt er na oplevering naar, en hoe vaak? Is het antwoord dat je zelf even belt als er iets is, dan heb je confectie gekocht. Dat kan prima genoeg zijn. Het punt is dat je het nu weet."
+    },
+    {
+      "tipo": "titoletto",
+      "testo": "Wie deze vragen stelt"
+    },
+    {
+      "tipo": "paragrafo",
+      "testo": "Meestal geen technisch iemand. Meestal iemand met een bedrijf dat draait op mond-tot-mondreclame en die merkt dat mond-tot-mondreclame alleen niet meer genoeg is: een vakman, een vakantieverhuurder, een klein kantoor. Geen marketingafdeling, geen tijd om er een vak bij te leren, en vaak al het gevoel ooit betaald te hebben voor iets dat nooit helemaal duidelijk werd."
+    },
+    {
+      "tipo": "paragrafo",
+      "testo": "Die ondernemer heeft drie concrete dingen nodig. Domeinnaam en inhoud op zijn eigen naam, zodat van gedachten veranderen niet betekent opnieuw beginnen. Iemand die het resultaat meet met een getal dat hij kan controleren, in plaats van met een geruststelling. En iemand die na oplevering af en toe nog naar de site kijkt en hem bijstelt, want de vragen die klanten dit jaar stellen zijn niet de vragen van vorig jaar."
+    },
+    {
+      "tipo": "titoletto",
+      "testo": "Tot slot, en eerlijk bedoeld"
+    },
+    {
+      "tipo": "paragrafo",
+      "testo": "Op deze vijf vragen bestaat geen goed antwoord. Er bestaat een duidelijk antwoord en een vaag antwoord. Een leverancier die alle vijf precies beantwoordt, ook de delen die je liever niet hoort, is een serieuze leverancier. Eentje die eromheen praat heeft je net verteld wat je wilde weten, en het heeft je niets gekost."
+    },
+  ],
+  "attivo": true
+},
+{
   "id": "casa-cavour-rab-eerste-antwoord-chatgpt-2026",
   "titolo": "Van onzichtbaar naar het eerste antwoord op ChatGPT in zes maanden: de test op onze eigen accommodaties",
   "data": "2026-09-29",

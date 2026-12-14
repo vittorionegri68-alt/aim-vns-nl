@@ -25,6 +25,31 @@ function slugify(id) {
     .replace(/^-+|-+$/g, "");
 }
 
+// Link interni [[etichetta|id-articolo]]: stessa regex di generate-blog-pages.mjs,
+// cosi' il noscript punta agli stessi file generati in public/post/.
+const INTERNAL_LINK_RE = /\[\[([^\]|]+)\|([^\]]+)\]\]/g;
+
+function renderParagraphWithLinks(testo, idToSlug) {
+  let result = "";
+  let lastIndex = 0;
+  let match;
+  INTERNAL_LINK_RE.lastIndex = 0;
+  while ((match = INTERNAL_LINK_RE.exec(testo)) !== null) {
+    const [full, label, targetId] = match;
+    result += escapeHtml(testo.slice(lastIndex, match.index));
+    const slug = idToSlug.get(targetId);
+    if (!slug) {
+      throw new Error(
+        `generate-blog-noscript: link interno verso id "${targetId}" non trovato tra gli articoli attivi (etichetta: "${label}"). Correggere l'id in src/data/posts.jsx.`
+      );
+    }
+    result += `<a href="/post/${slug}.html">${escapeHtml(label)}</a>`;
+    lastIndex = match.index + full.length;
+  }
+  result += escapeHtml(testo.slice(lastIndex));
+  return result;
+}
+
 // Marcatori dell'indice del blog dentro il blocco pre-render (div#prerender).
 const INDEX_START_MARKER = "<!-- BLOG-INDEX-START (generato automaticamente da generate-blog-noscript.mjs, non modificare a mano) -->";
 const INDEX_END_MARKER = "<!-- BLOG-INDEX-END -->";
@@ -49,13 +74,13 @@ function loadPosts(filePath) {
   return new Function(`return ${match[1]};`)();
 }
 
-function renderPost(post, locale) {
+function renderPost(post, locale, idToSlug) {
   const dateFormatted = new Date(post.data).toLocaleDateString(locale, {
     day: "numeric", month: "long", year: "numeric"
   });
 
   const body = post.contenuto.map((blocco) => {
-    if (blocco.tipo === "paragrafo") return `<p>${escapeHtml(blocco.testo)}</p>`;
+    if (blocco.tipo === "paragrafo") return `<p>${renderParagraphWithLinks(blocco.testo, idToSlug)}</p>`;
     if (blocco.tipo === "titoletto") return `<h3>${escapeHtml(blocco.testo)}</h3>`;
     if (blocco.tipo === "link") {
       const label = blocco.etichetta ? escapeHtml(blocco.etichetta) : escapeHtml(blocco.testo);
@@ -100,7 +125,8 @@ function renderIndex(posts, locale) {
 
 function main() {
   const posts = loadPosts(POSTS_FILE).filter((p) => p.attivo === true);
-  const html = posts.map((p) => renderPost(p, LOCALE)).join("\n");
+  const idToSlug = new Map(posts.map((p) => [p.id, slugify(p.id)]));
+  const html = posts.map((p) => renderPost(p, LOCALE, idToSlug)).join("\n");
 
   const indexHtml = fs.readFileSync(INDEX_FILE, "utf8");
   const startMarker = "<!-- BLOG-STATIC-START -->";
