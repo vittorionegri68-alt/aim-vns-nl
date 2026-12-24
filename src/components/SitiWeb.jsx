@@ -96,7 +96,7 @@ export default function SitiWeb() {
               color: '#AAAAAA', lineHeight: 1.75, marginBottom: '36px',
               maxWidth: '560px',
             }}>
-              We hebben 18 basisstijlen, elk met een eigen visuele identiteit. Het zijn referentiepunten, geen kooien: kleuren, lettertypen en structuur worden volledig aangepast in elk detail.
+              We hebben een collectie basisstijlen, elk met een eigen visuele identiteit. Het zijn referentiepunten, geen kooien: kleuren, lettertypen en structuur worden volledig aangepast in elk detail.
             </p>
 
             <div style={{ display: 'flex', alignItems: 'center', gap: '16px', flexWrap: 'wrap' }}>
@@ -112,7 +112,7 @@ export default function SitiWeb() {
                 onMouseOver={e => e.currentTarget.style.opacity = '0.85'}
                 onMouseOut={e => e.currentTarget.style.opacity = '1'}
               >
-                Bekijk 18 stijlen
+                Bekijk alle stijlen
               </a>
 
             </div>
