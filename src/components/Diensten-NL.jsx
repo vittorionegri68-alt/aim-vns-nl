@@ -1,6 +1,11 @@
 ﻿// Diensten-NL.jsx, AI'm by VNS NL
 // v3.1, nieuwe pakketopbouw (Start, Complete website, Groei als upgrade), november 2026
 import { useEffect, useRef } from 'react'
+import listino from '../../prezzi.json'
+
+// I prezzi stanno in prezzi.json: li leggono queste schede e il generatore che
+// li scrive nel pre-render e nello schema di index.html.
+const prezzoDi = (n) => (listino.pacchetti.find((p) => p.nome === n) || {}).etichetta || ''
 
 const pakketten = [
   {
@@ -14,7 +19,7 @@ const pakketten = [
       'Tweede controle na 30 dagen om verbeteringen te meten',
       'Aanbevelingen voor Google Bedrijfsprofiel',
     ],
-    prezzo: 'Vanaf 290 EUR',
+    prezzo: prezzoDi('Start'),
     prezzoSub: 'Eenmalige betaling · Geen abonnement',
     cta: 'Vraag je audit aan',
     highlight: false,
@@ -34,7 +39,7 @@ const pakketten = [
       'Preview binnen 3 dagen na ontvangst van al het materiaal',
       'Controle na 30 dagen om verbeteringen te meten',
     ],
-    prezzo: 'Vanaf 800 EUR',
+    prezzo: prezzoDi('Complete website'),
     prezzoSub: 'Eenmalige betaling · Geen abonnement',
     cta: 'Bespreek je project',
     highlight: false,
@@ -51,7 +56,7 @@ const pakketten = [
       'Corrigerende acties inbegrepen',
       'Doorlopende ondersteuning per e-mail',
     ],
-    prezzo: 'Vanaf 900 EUR',
+    prezzo: prezzoDi('Groei'),
     prezzoSub: 'Jaarabonnement · Komt bovenop Complete website',
     nota: 'Samen met Complete website: 10% korting op het totaal van het eerste jaar.',
     cta: 'Bespreek je project',
@@ -150,7 +155,7 @@ export default function Diensten() {
         </div>
         <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '11px', color: '#AAAAAA',
           letterSpacing: '0.1em', textTransform: 'uppercase', marginTop: '1.5rem', textAlign: 'center' }}>
-          Alle prijzen zijn exclusief BTW · Extra taal 150 EUR · Jaarabonnement: verlengen of opzeggen vóór de einddatum
+          Alle prijzen zijn exclusief BTW · Extra taal {listino.linguaAggiuntiva} EUR · Jaarabonnement: verlengen of opzeggen vóór de einddatum
         </p>
         <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '12px', color: '#AAAAAA',
           lineHeight: 1.7, margin: '1rem auto 0', maxWidth: '720px', textAlign: 'center' }}>

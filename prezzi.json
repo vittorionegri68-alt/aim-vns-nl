@@ -1,0 +1,14 @@
+{
+  "valuta": "EUR",
+  "simbolo": "EUR",
+  "ivaInclusa": false,
+  "linguaAggiuntiva": 150,
+  "intro": "Prijzen",
+  "coda": "Extra taal {lingua} EUR. Alle prijzen zijn exclusief btw.",
+  "ancora": "<h2>Diensten</h2>",
+  "pacchetti": [
+    { "nome": "Start", "minPrice": 290, "etichetta": "Vanaf 290 EUR", "prerender": "Start: vanaf 290 EUR, eenmalige betaling" },
+    { "nome": "Complete website", "minPrice": 800, "etichetta": "Vanaf 800 EUR", "prerender": "Complete website: vanaf 800 EUR, eenmalige betaling" },
+    { "nome": "Groei", "minPrice": 900, "etichetta": "Vanaf 900 EUR", "ricorrenza": "P1Y", "prerender": "Groei: vanaf 900 EUR per jaar, jaarabonnement bovenop de Complete website" }
+  ]
+}
