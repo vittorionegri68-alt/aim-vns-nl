@@ -54,6 +54,12 @@ export default function Footer() {
               onMouseEnter={e => e.target.style.color = '#ffffff'}
               onMouseLeave={e => e.target.style.color = '#888'}
             >Privacybeleid</a>
+            <a href="/digital-suite" style={{ fontFamily: "'Inter', sans-serif", fontSize: '9px',
+              color: '#888', letterSpacing: '0.15em', textTransform: 'uppercase',
+              textDecoration: 'none', transition: 'color 0.2s' }}
+              onMouseEnter={e => e.target.style.color = '#ffffff'}
+              onMouseLeave={e => e.target.style.color = '#888'}
+            >Digital Suite</a>
             <span style={{ fontFamily: "'Inter', sans-serif", fontSize: '9px', color: '#888',
               letterSpacing: '0.15em', textTransform: 'uppercase' }}>IT · EN · NL</span>
           </div>

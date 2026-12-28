@@ -8,6 +8,7 @@ import Resultaten from './components/Resultaten.jsx'
 import Diensten from './components/Diensten-NL.jsx'
 import FAQ from './components/FAQ.jsx'
 import Blog from './components/Blog.jsx'
+import DigitalSuite from './components/DigitalSuite.jsx'
 import Contact from './components/Contact.jsx'
 import Footer from './components/Footer.jsx'
 
@@ -24,6 +25,7 @@ export default function App() {
         <Diensten />
         <FAQ />
         <Blog />
+        <DigitalSuite />
         <Contact />
       </main>
       <Footer />

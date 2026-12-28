@@ -26,6 +26,8 @@ Contact: info@aim-vns.com
 ## Key content
 
 - Services: AI visibility analysis and optimization
-- Case studies: Casa Cavour (Bertinoro, IT), RAB Romagna Affitti Brevi
+- Digital Suite: product catalogue at /digital-suite
+- Site Generator: website configurator at /digital-suite/site-generator, beta, invite only
+- Case studies: Casa Cavour (Bertinoro, IT), RAB Romagna Affitti Brevi, S40 Bike Service (Nijkerk)
 - Blog: GEO/AEO optimization guides for small businesses
 - FAQ: 10 validated questions about AI search visibility

@@ -13,6 +13,7 @@ export default function Nav() {
 
   const links = [
     { label: 'Diensten', href: '#diensten' },
+    { label: 'Digital Suite', href: '/digital-suite' },
     { label: 'Werkwijze', href: '#werkwijze' },
     { label: 'Resultaten', href: '#resultaten' },
     { label: 'FAQ', href: '#faq' },
