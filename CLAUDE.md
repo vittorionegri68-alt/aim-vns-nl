@@ -57,7 +57,7 @@ git branch --set-upstream-to=origin/main main
 
 ## File obbligatori (verificare prima di ogni deploy)
 - index.html (shell Vite, unico entry point)
-- public/robots.txt (due blocchi: visibilita' con Googlebot, Bingbot, OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User, Meta-WebIndexer, Meta-ExternalFetcher, MistralAI-Index, MistralAI-User, DuckAssistBot, Applebot, Amzn-SearchBot, Amzn-User; addestramento con GPTBot, ClaudeBot, Google-Extended, Meta-ExternalAgent. Mai anthropic-ai ne' cohere-ai, token legacy senza effetto. Standard skill master-website-generator v4.8)
+- public/robots.txt (due blocchi: visibilita' con Googlebot, Bingbot, OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User, Meta-WebIndexer, Meta-ExternalFetcher, MistralAI-Index, MistralAI-User, DuckAssistBot, Applebot, Amzn-SearchBot, Amzn-User; addestramento con GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, Meta-ExternalAgent, MistralAI-Training, Amazonbot. Mai anthropic-ai ne' cohere-ai, token legacy senza effetto. Standard skill master-website-generator v4.8)
 - public/sitemap.xml (no changefreq, no priority)
 - public/llms.txt (con sezione AI Permissions)
 - public/ai.txt
