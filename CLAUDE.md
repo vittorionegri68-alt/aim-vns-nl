@@ -28,6 +28,9 @@ Node: latest LTS | Package manager: npm
 - Schema Person: chiedere sempre nome e URL del gestore prima di scrivere
 - File mancante: fermarsi e chiedere, non ricostruire da zero
 
+## Autore dei commit (non derogabile)
+L'email dell'autore deve essere `vittorionegri68@gmail.com`, l'indirizzo collegato all'account GitHub. Vercel blocca il deploy se l'email del commit non corrisponde a nessun account GitHub: misurato il 29/12/2026 sul repo della Suite, due deploy in stato BLOCKED con il messaggio "The deployment was blocked because the commit email info@aim-vns.com could not be matched to a GitHub account". `info@aim-vns.com` resta l'indirizzo di contatto del progetto, in fondo a questo file, ma non si usa come autore dei commit.
+
 ## Procedura deploy standard
 ```bash
 npm install
@@ -43,7 +46,7 @@ Vercel deploya automaticamente da main. La build locale va eseguita prima del pu
 ```bash
 git config --global --add safe.directory D:/AI-m_by_VNS/SITO/aim-vns-nl
 git config --global user.name "Vittorio Negri"
-git config --global user.email "info@aim-vns.com"
+git config --global user.email "vittorionegri68@gmail.com"
 git remote add origin https://github.com/vittorionegri68-alt/aim-vns-nl.git
 git fetch origin
 git update-ref refs/heads/main refs/remotes/origin/main
