@@ -36,15 +36,29 @@ for (const pagina of pagine) {
   for (const p of listino.pacchetti) {
     const spec = { '@type': 'PriceSpecification', minPrice: p.minPrice, priceCurrency: listino.valuta, valueAddedTaxIncluded: listino.ivaInclusa };
     if (p.ricorrenza) { spec['@type'] = 'UnitPriceSpecification'; spec.billingDuration = p.ricorrenza; }
-    const riga = `"name": "${p.nome}",`;
-    const i = html.indexOf(riga);
-    if (i < 0) throw new Error(`${pagina}: Offer "${p.nome}" non trovata nello schema`);
-    const indentazione = html.slice(html.lastIndexOf('\n', i) + 1, i);
-    const dopo = i + riga.length;
+    // Ancora tollerante alla formattazione del JSON-LD: uno schema scritto
+    // senza spazio dopo i due punti, o rigenerato da un altro strumento, non
+    // deve far fallire la build per un dettaglio di stile.
+    const ancoraNome = new RegExp(`"name":\\s*${JSON.stringify(p.nome)}\\s*,`);
+    const trovata = html.match(ancoraNome);
+    if (!trovata) throw new Error(`${pagina}: Offer "${p.nome}" non trovata nello schema`);
+    const i = trovata.index;
+    // L'indentazione vale solo se il nome sta da solo sulla sua riga: in uno
+    // schema compatto, davanti al nome c'e' altro JSON, e ricopiarlo come
+    // indentazione spezzerebbe il blocco.
+    const primaDelNome = html.slice(html.lastIndexOf('\n', i) + 1, i);
+    const aCapo = /^\s*$/.test(primaDelNome);
+    const indentazione = aCapo ? primaDelNome : '';
+    const dopo = i + trovata[0].length;
     const resto = html.slice(dopo);
-    const gia = resto.match(/^\n\s*"priceSpecification": \{[^\n]*\},/);
+    // Oggetto preciso: PriceSpecification e' piatto, quindi [^{}]* si ferma
+    // alla sua graffa. Con [^\n]* la ricerca golosa arrivava all'ultima graffa
+    // della riga e, in uno schema compatto, cancellava anche la description e
+    // la chiusura dell'Offer: la seconda build rompeva il JSON.
+    const gia = resto.match(/^\s*"priceSpecification":\s*\{[^{}]*\},/);
     html = html.slice(0, dopo) + (gia ? resto.slice(gia[0].length) : resto);
-    html = html.slice(0, dopo) + `\n${indentazione}"priceSpecification": ${JSON.stringify(spec)},` + html.slice(dopo);
+    const inserimento = aCapo ? `\n${indentazione}` : '';
+    html = html.slice(0, dopo) + `${inserimento}"priceSpecification": ${JSON.stringify(spec)},` + html.slice(dopo);
   }
 
   // 3. Rete di sicurezza: lo schema deve restare JSON valido con i prezzi giusti.

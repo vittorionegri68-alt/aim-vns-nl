@@ -74,3 +74,6 @@ Allow: /
 
 User-agent: Amazonbot
 Allow: /
+
+User-agent: CCBot
+Allow: /

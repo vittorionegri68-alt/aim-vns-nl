@@ -23,7 +23,7 @@ Node: latest LTS | Package manager: npm
 - vercel.json: MAI un redirect della radice "/" verso un altro dominio dentro un sottodominio, perche' causa ERR_TOO_MANY_REDIRECTS. I redirect da path a path sullo stesso host sono ammessi anche sui sottodomini
 - vercel.json: non mettere insieme permanent e statusCode nello stesso redirect, e non rimandare con un rewrite a index-XX.html, che la build di Vite non copia nel dist
 - noscript: SEMPRE nel body dopo div#root, MAI nel head (Vite/parse5 rifiuta)
-- GA4 senza cookie: Consent Mode v2 con analytics_storage 'denied', dichiarato PRIMA del tag che carica gtag.js. MAI client_storage ne' anonymize_ip: GA4 li ignora e il sito scrive i cookie _ga e _ga_<ID> (misurato il 23/11/2026)
+- GA4 senza cookie: Consent Mode v2 con analytics_storage 'denied', dichiarato PRIMA del tag che carica gtag.js. MAI client_storage ne' anonymize_ip: sono parametri di Universal Analytics, GA4 li ignora e il sito scrive i cookie _ga e _ga_<ID> (misurato in browser il 23/11/2026)
 - MAI em dash in qualsiasi testo prodotto
 - Schema Person: chiedere sempre nome e URL del gestore prima di scrivere
 - File mancante: fermarsi e chiedere, non ricostruire da zero
@@ -57,7 +57,7 @@ git branch --set-upstream-to=origin/main main
 
 ## File obbligatori (verificare prima di ogni deploy)
 - index.html (shell Vite, unico entry point)
-- public/robots.txt (due blocchi: visibilita' con Googlebot, Bingbot, OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User, Meta-WebIndexer, Meta-ExternalFetcher, MistralAI-Index, MistralAI-User, DuckAssistBot, Applebot, Amzn-SearchBot, Amzn-User; addestramento con GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, Meta-ExternalAgent, MistralAI-Training, Amazonbot. Mai anthropic-ai ne' cohere-ai, token legacy senza effetto. Standard skill master-website-generator v4.8)
+- public/robots.txt (due blocchi: visibilita' con Googlebot, Bingbot, OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User, Meta-WebIndexer, Meta-ExternalFetcher, MistralAI-Index, MistralAI-User, DuckAssistBot, Applebot, Amzn-SearchBot, Amzn-User; addestramento con GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, Meta-ExternalAgent, MistralAI-Training, Amazonbot, CCBot. Mai anthropic-ai ne' cohere-ai, token legacy senza effetto. Standard skill master-website-generator v4.8)
 - public/sitemap.xml (no changefreq, no priority)
 - public/llms.txt (con sezione AI Permissions)
 - public/ai.txt
@@ -71,10 +71,13 @@ NON modificare schema senza leggere il documento di contesto aggiornato.
 
 ## GA4
 ID: G-Y73KX5Z2DJ
-Configurazione: Consent Mode v2 con analytics_storage 'denied' prima del caricamento di gtag.js, piu'
-allow_google_signals e allow_ad_personalization_signals a false. Verificato in browser: nessun cookie.
-Il blocco GA4 e' in due file: index.html e public/resources/index.html. Aggiornarli tutti e due.
-
+Configurazione: Consent Mode v2 con ad_storage, ad_user_data, ad_personalization e
+analytics_storage tutti 'denied', dichiarato prima del caricamento di gtag.js, piu'
+allow_google_signals: false e allow_ad_personalization_signals: false nel config.
+Effetto verificato in browser: nessun cookie scritto, ping con gcs=G100. Il prezzo e'
+che il client id non persiste, quindi nessun riconoscimento dei visitatori che tornano.
+Il blocco GA4 e' presente in due file: index.html e public/resources/index.html.
+Vanno aggiornati tutti e due.
 ## Calendly
 CTA principale: https://calendly.com/aim-vns-info/30min
 
