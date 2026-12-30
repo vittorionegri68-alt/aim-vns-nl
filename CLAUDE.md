@@ -78,6 +78,11 @@ Effetto verificato in browser: nessun cookie scritto, ping con gcs=G100. Il prez
 che il client id non persiste, quindi nessun riconoscimento dei visitatori che tornano.
 Il blocco GA4 e' presente in due file: index.html e public/resources/index.html.
 Vanno aggiornati tutti e due.
+Finche' la configurazione resta questa il sito non scrive cookie e non serve il banner di consenso.
+Se si aggiunge qualcosa che raccoglie informazioni sui visitatori (chat, pixel pubblicitari, mappe o
+video incorporati, prenotazioni, oppure le statistiche complete con il riconoscimento di chi torna),
+vanno rivalutati il banner e l'informativa in privacy.html, che deve descrivere quello che il sito fa
+davvero: una dichiarazione falsa nell'informativa e' piu' grave del cookie in se'.
 
 ## Calendly
 CTA principale: https://calendly.com/aim-vns-info/30min
