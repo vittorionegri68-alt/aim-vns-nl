@@ -78,6 +78,7 @@ Effetto verificato in browser: nessun cookie scritto, ping con gcs=G100. Il prez
 che il client id non persiste, quindi nessun riconoscimento dei visitatori che tornano.
 Il blocco GA4 e' presente in due file: index.html e public/resources/index.html.
 Vanno aggiornati tutti e due.
+
 ## Calendly
 CTA principale: https://calendly.com/aim-vns-info/30min
 
